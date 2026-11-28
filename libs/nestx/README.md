@@ -10,6 +10,13 @@ nestx is an extension package for NestJS apps.
 $ npm install @mean-stream/nestx
 ```
 
+## Compatibility
+
+| NestX | NestJS   |
+|-------|----------|
+| 0.15  | ^10, ^11 |
+| 11    | ^11      |
+
 ## Usage
 
 Nestx provides many standalone modules that can be combined at will.
