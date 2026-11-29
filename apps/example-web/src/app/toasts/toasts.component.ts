@@ -1,5 +1,5 @@
 import {Component, inject} from '@angular/core';
-import {ToastListComponent, ToastService} from '@nestx/ngbx';
+import {ToastListComponent, ToastService} from '@mean-stream/ngbx';
 
 @Component({
   selector: 'nestx-toasts',
@@ -8,7 +8,6 @@ import {ToastListComponent, ToastService} from '@nestx/ngbx';
   imports: [ToastListComponent],
 })
 export class ToastsComponent {
-
   private toastService = inject(ToastService);
 
   toast() {

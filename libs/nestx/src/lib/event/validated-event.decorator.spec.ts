@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'vitest';
 import {BadRequestException} from '@nestjs/common';
 import {IsNotEmpty, IsString, Min} from 'class-validator';
 import {ValidatedEvent} from './validated-event.decorator';
@@ -30,18 +31,14 @@ describe('ValidatedEvent', () => {
 
   it('should create BadRequestExceptions', async () => {
     const example = new Example();
-    try {
-      const result = await example.example({
-        foo: '',
-        bar: -1,
-      });
-      fail(`Expected validation error, got ${JSON.stringify(result)}`);
-    } catch (err: any) {
-      expect(err).toBeInstanceOf(BadRequestException);
-      expect(err.getResponse().message).toEqual([
-        'foo should not be empty',
-        'bar must not be less than 0',
-      ]);
-    }
+    const error = await example.example({
+      foo: '',
+      bar: -1,
+    }).catch((error: unknown) => error);
+    expect(error).toBeInstanceOf(BadRequestException);
+    expect((error as BadRequestException).getResponse()).toMatchObject({message: [
+      'foo should not be empty',
+      'bar must not be less than 0',
+    ]});
   });
 });

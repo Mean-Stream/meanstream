@@ -1,9 +1,9 @@
+import {Auth, AuthUser, EventService, ObjectIdPipe, type UserToken} from '@mean-stream/nestx';
 import {Body, Controller, Delete, Get, MessageEvent, Param, Patch, Post, Sse} from '@nestjs/common';
-import {UserService} from './user.service';
-import {CreateUserDto, UpdateUserDto} from './user.dto';
-import {Auth, AuthUser, EventService, ObjectIdPipe, UserToken} from '@clashsoft/nestx';
 import {Types} from 'mongoose';
 import {map, Observable} from 'rxjs';
+import {CreateUserDto, UpdateUserDto} from './user.dto';
+import {UserService} from './user.service';
 
 @Controller('users')
 export class UserController {

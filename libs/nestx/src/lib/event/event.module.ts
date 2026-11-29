@@ -2,7 +2,8 @@ import {Global, Module} from '@nestjs/common';
 import {EventEmitterModule} from '@nestjs/event-emitter';
 import {ClientProxyFactory} from '@nestjs/microservices';
 import {EventGateway} from './event.gateway';
-import {ConfigurableModuleClass, EventModuleOptions, MODULE_OPTIONS_TOKEN} from './event.module-def';
+import {ConfigurableModuleClass, MODULE_OPTIONS_TOKEN} from './event.module-def';
+import type {EventModuleOptions} from './event.module-def';
 import {EventService} from './event.service';
 
 @Global()

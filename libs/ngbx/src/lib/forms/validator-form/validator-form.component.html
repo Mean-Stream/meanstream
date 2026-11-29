@@ -1,4 +1,4 @@
-@for (field of fields; track field) {
+@for (field of fields(); track field) {
   <div class="mb-3" [class.form-check]="field.control === 'checkbox'">
     @if (field.control !== 'checkbox') {
       <label [for]="field.id" class="form-label">
@@ -21,10 +21,10 @@
           [pattern]="field.pattern"
           [minLength]="field.minLength"
           [maxLength]="field.maxLength"
-          [(ngModel)]="model[field.id]"
+          [(ngModel)]="model()[field.id]"
           (change)="validate(field)"
-          [class.is-valid]="errors[field.id]?.length === 0"
-          [class.is-invalid]="errors[field.id]?.length"
+          [class.is-valid]="errors()[field.id]?.length === 0"
+          [class.is-invalid]="errors()[field.id]?.length"
           >
       }
       @case ('checkbox') {
@@ -33,10 +33,10 @@
           type="checkbox"
           [id]="field.id"
           [required]="field.required"
-          [(ngModel)]="model[field.id]"
+          [(ngModel)]="model()[field.id]"
           (change)="validate(field)"
-          [class.is-valid]="errors[field.id]?.length === 0"
-          [class.is-invalid]="errors[field.id]?.length"
+          [class.is-valid]="errors()[field.id]?.length === 0"
+          [class.is-invalid]="errors()[field.id]?.length"
           />
       }
       @case ('textarea') {
@@ -48,10 +48,10 @@
           [minLength]="field.minLength"
           [maxLength]="field.maxLength"
           [rows]="field.rows"
-          [(ngModel)]="model[field.id]"
+          [(ngModel)]="model()[field.id]"
           (change)="validate(field)"
-          [class.is-valid]="errors[field.id]?.length === 0"
-          [class.is-invalid]="errors[field.id]?.length"
+          [class.is-valid]="errors()[field.id]?.length === 0"
+          [class.is-invalid]="errors()[field.id]?.length"
         ></textarea>
       }
       @case ('select') {
@@ -59,10 +59,10 @@
           class="form-select"
           [id]="field.id"
           [required]="field.required"
-          [(ngModel)]="model[field.id]"
+          [(ngModel)]="model()[field.id]"
           (change)="validate(field)"
-          [class.is-valid]="errors[field.id]?.length === 0"
-          [class.is-invalid]="errors[field.id]?.length"
+          [class.is-valid]="errors()[field.id]?.length === 0"
+          [class.is-invalid]="errors()[field.id]?.length"
           >
           @for (option of field.options; track option) {
             <option [value]="option">
@@ -77,8 +77,8 @@
             <div
               [class]="field.rows === 1 ? 'form-check-inline' : 'form-check'">
               <input class="form-check-input" type="radio" [id]="'radio-' + field.id + '-' + index"
-                [checked]="model[field.id] === option"
-                (change)="model[field.id] = option">
+                [checked]="model()[field.id] === option"
+                (change)="model()[field.id] = option">
               <label class="form-check-label" [for]="'radio-' + field.id + '-' + index">
                 {{ field.optionLabels?.[option] ?? option }}
               </label>
@@ -96,7 +96,7 @@
       {{ field.description }}
     </div>
     <div class="invalid-feedback">
-      {{ errors[field.id] }}
+      {{ errors()[field.id] }}
     </div>
   </div>
 }

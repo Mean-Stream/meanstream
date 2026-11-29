@@ -2,7 +2,7 @@ import {Inject, Injectable, Logger, Optional} from '@nestjs/common';
 import {EventEmitter2} from '@nestjs/event-emitter';
 import {ClientProxy} from '@nestjs/microservices';
 import {Observable} from 'rxjs';
-import {Subscription} from "nats";
+import type {Subscription} from '@nats-io/transport-node';
 
 @Injectable()
 export class EventService {
@@ -22,7 +22,7 @@ export class EventService {
     return new Observable(observer => {
       let subscription: Subscription | undefined;
       this.client.connect().then(nats => subscription = nats.subscribe(event, {
-        callback: (err, msg) => {
+        callback: (err: Error | null, msg: {subject: string; data: Uint8Array}) => {
           const event = msg.subject;
           const dataStr = Buffer.from(msg.data).toString('utf-8');
           let parsed: { data: { data: T, users?: string[] } };

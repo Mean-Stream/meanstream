@@ -23,10 +23,10 @@ type NewHelper<T> = DeepPartial<ApplyBasicCreateCasting<Require_id<T>>>;
 
 export class MongooseRepository<T,
   ID = Types.ObjectId,
-  DOC = Doc<T, ID>,
+  DOC extends Doc<T, ID> = Doc<T, ID>,
   NEW extends NewHelper<T> = NewHelper<T>,
-  FILTER = QueryFilter<T>,
-  UPDATE = UpdateQuery<T>,
+  FILTER extends QueryFilter<T> = QueryFilter<T>,
+  UPDATE extends UpdateQuery<T> = UpdateQuery<T>,
 >
   implements Repository<ID, DOC, NEW, FILTER, UPDATE> {
   constructor(
@@ -55,12 +55,20 @@ export class MongooseRepository<T,
   }
 
   async exists(filter: FILTER, options?: QueryOptions<T>): Promise<ID | undefined> {
-    return (await this.model.exists(filter).setOptions(options).exec())?._id as ID;
+    const query = this.model.exists(filter);
+    if (options) {
+      query.setOptions(options);
+    }
+    return (await query.exec())?._id as ID;
   }
 
   distinct<K extends keyof DOC>(field: K, filter: FILTER, options?: QueryOptions<T>): Promise<DOC[K][]>;
   async distinct(field: string, filter: FILTER, options?: QueryOptions<T>): Promise<unknown[]> {
-    return this.model.distinct(field, filter).setOptions(options).exec();
+    const query = this.model.distinct(field, filter);
+    if (options) {
+      query.setOptions(options);
+    }
+    return query.exec();
   }
 
   async find(id: ID, options?: QueryOptions<T>): Promise<DOC | null> {
@@ -86,12 +94,15 @@ export class MongooseRepository<T,
   }
 
   async upsertRaw(filter: FILTER, update: UPDATE, options: QueryOptions<T> & ModifyOptions = {}): Promise<RawUpsertResult<DOC>> {
-    const result = await this.model.findOneAndUpdate(filter, update, {
+    const result = await this.model.findOneAndUpdate<DOC>(filter, update, {
       ...options,
       upsert: true,
       returnDocument: 'after',
       includeResultMetadata: true,
     }).exec();
+    if (!result.value) {
+      throw new Error('Upsert did not return a document');
+    }
     if (result.lastErrorObject?.upserted) {
       return {operation: 'created', result: result.value};
     } else {

@@ -1,7 +1,6 @@
-import {AsyncPipe} from '@angular/common';
 import {Component, inject} from '@angular/core';
+import {toSignal} from '@angular/core/rxjs-interop';
 import {FormsModule} from '@angular/forms';
-import {Subject} from 'rxjs';
 
 import {ThemeService} from '../theme.service';
 
@@ -13,8 +12,13 @@ import {ThemeService} from '../theme.service';
   selector: 'ngbx-darkmode-switch',
   templateUrl: './dark-switch.component.html',
   styleUrls: ['./dark-switch.component.scss'],
-  imports: [FormsModule, AsyncPipe],
+  imports: [FormsModule],
 })
 export class DarkSwitchComponent {
-  theme$: Subject<string | null> = inject(ThemeService).theme$;
+  private themeService = inject(ThemeService);
+  theme = toSignal(this.themeService.theme$);
+
+  setDark(enabled: boolean): void {
+    this.themeService.theme = enabled ? 'dark' : 'light';
+  }
 }

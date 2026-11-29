@@ -1,7 +1,4 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
-import {MongooseBulkWriteResult, UpdateWriteOpResult} from 'mongoose';
-import {MongooseRepository} from '../resource/mongoose.repository';
-import {DeleteManyResult, RawUpsertResult} from '../resource/repository';
+import { describe, expect, it } from 'vitest';
 import {EventRepository} from './event.repository';
 
 describe('EventRepository', () => {
@@ -16,8 +13,7 @@ describe('EventRepository', () => {
   type SimpleFilter = Partial<Simple>;
 
   @EventRepository()
-  // @ts-expect-error TS2720: Class SimpleService incorrectly implements class MongooseRepository
-  class SimpleService implements MongooseRepository<Simple, number, NewSimple, SimpleFilter, NewSimple> {
+  class SimpleService {
     async find(): Promise<Simple | null> {
       return null;
     }
@@ -62,11 +58,11 @@ describe('EventRepository', () => {
       return {id: 1, ...update};
     }
 
-    async upsertRaw(filter: SimpleFilter, update: NewSimple): Promise<RawUpsertResult<Simple>> {
+    async upsertRaw(filter: SimpleFilter, update: NewSimple) {
       return {operation: 'created', result: {id: 1, ...filter, ...update}};
     }
 
-    async updateMany(filter: SimpleFilter, update: NewSimple): Promise<UpdateWriteOpResult> {
+    async updateMany(filter: SimpleFilter, update: NewSimple) {
       return {acknowledged: true, matchedCount: 1, upsertedCount: 0, modifiedCount: 1, upsertedId: null};
     }
 
@@ -74,7 +70,7 @@ describe('EventRepository', () => {
       return null;
     }
 
-    async deleteMany(filter: SimpleFilter): Promise<DeleteManyResult> {
+    async deleteMany(filter: SimpleFilter) {
       return {acknowledged: true, deletedCount: 1};
     }
 
@@ -83,15 +79,15 @@ describe('EventRepository', () => {
     }
 
     async save(doc: Simple) {
-      return;
+      return doc;
     }
 
-    async saveAll(docs: Simple[]): Promise<MongooseBulkWriteResult> {
-      return;
+    async saveAll(docs: Simple[]) {
+      return docs;
     }
 
-    async deleteAll(docs: Simple[]): Promise<DeleteManyResult> {
-      return {acknowledged: true, deletedCount: 0};
+    async deleteAll(docs: Simple[]) {
+      return docs;
     }
 
     emit(event: string, data: Simple) {

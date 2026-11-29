@@ -7,5 +7,4 @@ import {RouterLink, RouterOutlet} from '@angular/router';
   styleUrls: ['./modals.component.css'],
   imports: [RouterLink, RouterOutlet],
 })
-export class ModalsComponent {
-}
+export class ModalsComponent {}

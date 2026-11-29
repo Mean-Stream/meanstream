@@ -1,14 +1,14 @@
-import {Injectable} from '@angular/core';
+import {Injectable, signal} from '@angular/core';
 import {Toast} from './toast.interface';
 
 @Injectable({
   providedIn: 'root',
 })
 export class ToastService {
-  toasts: Toast[] = [];
+  toasts = signal<Toast[]>([]);
 
   add(toast: Toast): Toast {
-    this.toasts.push(toast);
+    this.toasts.update(toasts => [...toasts, toast]);
     return toast;
   }
 
@@ -41,9 +41,6 @@ export class ToastService {
   }
 
   remove(toast: Toast) {
-    const index = this.toasts.indexOf(toast);
-    if (index >= 0) {
-      this.toasts.splice(index, 1);
-    }
+    this.toasts.update(toasts => toasts.filter(item => item !== toast));
   }
 }

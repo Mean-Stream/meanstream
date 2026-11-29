@@ -1,4 +1,4 @@
-import {AuthModule, AuthService, EventModule} from '@clashsoft/nestx';
+import {AuthModule, AuthService, EventModule} from '@mean-stream/nestx';
 import {Module} from '@nestjs/common';
 import {Transport} from '@nestjs/microservices';
 import {MongooseModule} from '@nestjs/mongoose';

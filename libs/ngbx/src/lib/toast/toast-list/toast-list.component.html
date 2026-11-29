@@ -1,5 +1,5 @@
-<div class="toast-container position-fixed end-0 p-3" [style.top]="top">
-  @for (toast of toastService.toasts; track toast) {
+<div class="toast-container position-fixed end-0 p-3" [style.top]="top()">
+  @for (toast of toastService.toasts(); track toast) {
     <ngb-toast
       [class]="toast.class"
       [autohide]="true"

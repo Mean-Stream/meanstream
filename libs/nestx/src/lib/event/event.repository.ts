@@ -2,6 +2,12 @@
 
 import type {Document} from "mongoose";
 
+interface EventRepositoryInstance {
+  emit(event: string, data: unknown): void;
+
+  findAll(...args: unknown[]): Promise<unknown[]>;
+}
+
 /**
  * Adds additional logic to Repository methods to emit events.
  *
@@ -54,7 +60,7 @@ export function EventRepository(): ClassDecorator {
     decorate(target, 'deleteOne', Emit('deleted'));
     decorate(target, 'upsertRaw', Emit(result => result.operation, result => result.result));
 
-    decorate(target, 'createMany', Wrap(originalMethod => async function (this, ...args) {
+    decorate(target, 'createMany', Wrap(originalMethod => async function (this: EventRepositoryInstance, ...args) {
       if (skipEmit(args)) {
         return originalMethod.apply(this, args);
       }
@@ -66,7 +72,7 @@ export function EventRepository(): ClassDecorator {
       return created;
     }));
 
-    decorate(target, 'updateMany', Wrap(originalMethod => async function (this, filter, update, ...args) {
+    decorate(target, 'updateMany', Wrap(originalMethod => async function (this: EventRepositoryInstance, filter, update, ...args) {
       if (skipEmit(args)) {
         return originalMethod.call(this, filter, update, ...args);
       }
@@ -79,7 +85,7 @@ export function EventRepository(): ClassDecorator {
       return result;
     }));
 
-    decorate(target, 'deleteMany', Wrap(originalMethod => async function (this, ...args) {
+    decorate(target, 'deleteMany', Wrap(originalMethod => async function (this: EventRepositoryInstance, ...args) {
       if (skipEmit(args)) {
         return originalMethod.apply(this, args);
       }
@@ -92,7 +98,7 @@ export function EventRepository(): ClassDecorator {
       return result;
     }));
 
-    decorate(target, 'save', Wrap(originalMethod => async function (this, doc: Document, ...args) {
+    decorate(target, 'save', Wrap(originalMethod => async function (this: EventRepositoryInstance, doc: Document, ...args) {
       if (skipEmit(args)) {
         return originalMethod.call(this, doc, ...args);
       }
@@ -105,7 +111,7 @@ export function EventRepository(): ClassDecorator {
       return result;
     }));
 
-    decorate(target, 'saveAll', Wrap(originalMethod => async function (this, docs: Document[], ...args) {
+    decorate(target, 'saveAll', Wrap(originalMethod => async function (this: EventRepositoryInstance, docs: Document[], ...args) {
       if (skipEmit(args)) {
         return originalMethod.call(this, docs, ...args);
       }
@@ -122,7 +128,7 @@ export function EventRepository(): ClassDecorator {
       return result;
     }));
 
-    decorate(target, 'deleteAll', Wrap(originalMethod => async function (this, docs: Document[], ...args) {
+    decorate(target, 'deleteAll', Wrap(originalMethod => async function (this: EventRepositoryInstance, docs: Document[], ...args) {
       const result = await originalMethod.call(this, docs, ...args);
       if (!skipEmit(args)) {
         for (const doc of docs) {
@@ -135,7 +141,7 @@ export function EventRepository(): ClassDecorator {
 }
 
 export function Emit(event: string | ((result: any) => string), extractor?: (result: any) => any): MethodDecorator {
-  return Wrap(originalMethod => async function (this, ...args) {
+  return Wrap(originalMethod => async function (this: EventRepositoryInstance, ...args) {
     const result = await originalMethod.apply(this, args);
     if (result && !skipEmit(args)) {
       this.emit(typeof event === 'string' ? event : event(result), extractor ? extractor(result) : result);
@@ -157,7 +163,11 @@ function skipEmit(args: any[]): boolean {
 
 function getMethodDescriptor(target: Function, propertyName: string): TypedPropertyDescriptor<any> {
   if (Object.prototype.hasOwnProperty.call(target.prototype, propertyName)) {
-    return Object.getOwnPropertyDescriptor(target.prototype, propertyName);
+    const descriptor = Object.getOwnPropertyDescriptor(target.prototype, propertyName);
+    if (descriptor) {
+      return descriptor;
+    }
+    throw new Error(`Could not find method descriptor for ${propertyName}`);
   }
 
   // create a new property descriptor for the base class' method

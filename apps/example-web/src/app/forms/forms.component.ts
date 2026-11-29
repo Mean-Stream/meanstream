@@ -1,6 +1,6 @@
 import {JsonPipe} from '@angular/common';
-import {Component, QueryList, ViewChildren} from '@angular/core';
-import {ValidatorFormComponent} from '@nestx/ngbx';
+import {Component, signal, viewChildren} from '@angular/core';
+import {ValidatorFormComponent} from '@mean-stream/ngbx';
 import {Person} from './person';
 
 @Component({
@@ -10,15 +10,14 @@ import {Person} from './person';
   imports: [ValidatorFormComponent, JsonPipe],
 })
 export class FormsComponent {
-  Person = Person;
+  readonly Person = Person;
 
-  person = new Person();
+  person = signal(new Person());
 
-  @ViewChildren(ValidatorFormComponent)
-  forms!: QueryList<ValidatorFormComponent<Person>>;
+  forms = viewChildren(ValidatorFormComponent);
 
   validate() {
-    for (const form of this.forms) {
+    for (const form of this.forms()) {
       form.validateAll();
     }
   }

@@ -1,8 +1,8 @@
-import {AsyncPipe} from '@angular/common';
-import {Component, inject, Input} from '@angular/core';
-import {Subject} from 'rxjs';
+import {Component, inject, input} from '@angular/core';
+import {toSignal} from '@angular/core/rxjs-interop';
 
 import {ThemeService} from '../theme.service';
+import {Theme} from '../theme-loader';
 
 /**
  * A tri-state toggle button for switching between `light`, `auto` and `dark` theme.
@@ -12,7 +12,6 @@ import {ThemeService} from '../theme.service';
   selector: 'ngbx-theme-switch',
   templateUrl: './theme-switch.component.html',
   styleUrls: ['./theme-switch.component.scss'],
-  imports: [AsyncPipe],
 })
 export class ThemeSwitchComponent {
   /**
@@ -23,7 +22,7 @@ export class ThemeSwitchComponent {
    *
    * @see https://getbootstrap.com/docs/4.5/components/buttons/#sizes
    */
-  @Input() size?: 'sm' | 'md' | 'lg';
+  size = input<'sm' | 'md' | 'lg'>();
 
   /**
    * The style of the button labels.
@@ -36,7 +35,12 @@ export class ThemeSwitchComponent {
    * @see https://primer.style/octicons/telescope-16
    * @see https://primer.style/octicons/moon-16
    */
-  @Input() style?: 'icon' | 'label';
+  style = input<'icon' | 'label'>();
 
-  theme$: Subject<string | null> = inject(ThemeService).theme$;
+  private themeService = inject(ThemeService);
+  theme = toSignal(this.themeService.theme$);
+
+  setTheme(theme: Theme): void {
+    this.themeService.theme = theme;
+  }
 }

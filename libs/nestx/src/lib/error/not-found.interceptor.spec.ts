@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'vitest';
 import { NotFoundInterceptor } from './not-found.interceptor';
 
 describe('NotFoundInterceptor', () => {

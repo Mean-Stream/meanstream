@@ -1,5 +1,5 @@
 import {Component} from '@angular/core';
-import {ModalComponent} from '@nestx/ngbx';
+import {ModalComponent} from '@mean-stream/ngbx';
 
 @Component({
   selector: 'nestx-example-modal',
