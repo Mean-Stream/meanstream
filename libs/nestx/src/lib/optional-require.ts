@@ -1,6 +1,11 @@
 import {createRequire} from 'node:module';
+import {resolve} from 'node:path';
 
-const nodeRequire = createRequire(__filename);
+const nodeRequire = createRequire(
+  typeof __filename === 'undefined'
+    ? resolve(process.argv[1] ?? 'package.json')
+    : __filename
+);
 
 export function optionalRequire<T>(packageName: string): T | undefined {
   try {

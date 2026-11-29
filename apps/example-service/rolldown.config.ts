@@ -15,7 +15,8 @@ export default defineConfig([
     output: {
       dir: '../../dist/apps/example-service',
       cleanDir: true,
-      format: 'cjs',
+      format: 'esm',
+      entryFileNames: '[name].mjs',
       sourcemap: true,
     },
   },

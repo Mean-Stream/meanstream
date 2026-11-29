@@ -8,7 +8,10 @@
     "serve": {
       "executor": "@nx/js:node",
       "options": {
-        "buildTarget": "example-service:build"
+        "buildTarget": "example-service:build",
+        "buildTargetOptions": {
+          "format": "esm"
+        }
       },
       "configurations": {
         "production": {
