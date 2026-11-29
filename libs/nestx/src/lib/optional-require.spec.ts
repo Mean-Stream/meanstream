@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'vitest';
 import {optionalRequire} from './optional-require';
 
 describe('optionalRequire', () => {

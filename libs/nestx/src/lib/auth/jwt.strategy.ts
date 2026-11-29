@@ -3,7 +3,8 @@ import {PassportStrategy} from '@nestjs/passport';
 import {KeyObject} from 'node:crypto';
 import {ExtractJwt, Strategy, StrategyOptions} from 'passport-jwt';
 import {UserToken} from './auth.interface';
-import {AuthModuleOptions, MODULE_OPTIONS_TOKEN} from './auth.module-def';
+import {MODULE_OPTIONS_TOKEN} from './auth.module-def';
+import type {AuthModuleOptions} from './auth.module-def';
 
 @Injectable()
 export class JwtStrategy extends PassportStrategy(Strategy) {

@@ -7,7 +7,7 @@
   "tags": [],
   "targets": {
     "build": {
-      "executor": "@nx/angular:package",
+      "executor": "@angular/build:ng-packagr",
       "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
       "defaultConfiguration": "production",
       "options": {
@@ -19,6 +19,14 @@
           "tsConfig": "libs/ngbx/tsconfig.lib.prod.json"
         },
         "development": {}
+      }
+    },
+    "test": {
+      "executor": "@angular/build:unit-test",
+      "options": {
+        "tsConfig": "libs/ngbx/tsconfig.spec.json",
+        "buildTarget": "ngbx:build:development",
+        "runner": "vitest"
       }
     }
   }

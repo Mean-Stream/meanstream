@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'vitest';
 import {AsObjectId} from './objectid.decorator';
 import {Types} from 'mongoose';
 import {plainToClass} from 'class-transformer';

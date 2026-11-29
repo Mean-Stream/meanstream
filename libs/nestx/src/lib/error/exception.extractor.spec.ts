@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'vitest';
 import {ForbiddenException, UnauthorizedException} from '@nestjs/common';
 import {exceptionDesc, extractExceptionMessages} from './exception.extractor';
 

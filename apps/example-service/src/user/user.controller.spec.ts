@@ -1,4 +1,6 @@
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { Test, TestingModule } from '@nestjs/testing';
+import { EventService } from '@clashsoft/nestx';
 import { UserController } from './user.controller';
 import { UserService } from './user.service';
 
@@ -8,7 +10,10 @@ describe('UserController', () => {
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
       controllers: [UserController],
-      providers: [UserService],
+      providers: [
+        { provide: UserService, useValue: {} },
+        { provide: EventService, useValue: { subscribe: vi.fn() } },
+      ],
     }).compile();
 
     controller = module.get<UserController>(UserController);

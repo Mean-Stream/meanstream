@@ -9,14 +9,19 @@
   },
   "targetDefaults": {
     "build": {
-      "dependsOn": ["^build"],
-      "inputs": ["production", "^production"],
+      "dependsOn": [
+        "^build"
+      ],
+      "inputs": [
+        "production",
+        "^production"
+      ],
       "cache": true
     },
     "test": [
       {
         "filter": {
-          "plugin": "@nx/jest/plugin"
+          "plugin": "@nx/vitest"
         },
         "configurations": {
           "ci": {
@@ -31,72 +36,45 @@
     ]
   },
   "namedInputs": {
-    "default": ["{projectRoot}/**/*", "sharedGlobals"],
+    "default": [
+      "{projectRoot}/**/*",
+      "sharedGlobals"
+    ],
     "production": [
       "default",
       "!{projectRoot}/**/?(*.)+(spec|test).[jt]s?(x)?(.snap)",
       "!{projectRoot}/tsconfig.spec.json",
-      "!{projectRoot}/jest.config.[jt]s",
+      "!{projectRoot}/vitest.config.*",
+      "!{projectRoot}/vite.config.*",
       "!{projectRoot}/src/test-setup.[jt]s",
       "!{projectRoot}/eslint.config.mjs"
     ],
     "sharedGlobals": []
   },
   "generators": {
-    "@nx/angular:application": {
-      "style": "css",
-      "linter": "eslint",
-      "unitTestRunner": "jest",
+    "@nx/nest:application": {
+      "unitTestRunner": "vitest",
       "e2eTestRunner": "none"
-    },
-    "@nx/angular:library": {
-      "linter": "eslint",
-      "unitTestRunner": "jest"
-    },
-    "@nx/angular:component": {
-      "style": "css",
-      "type": "component"
     },
     "@schematics/angular:component": {
       "type": "component"
     },
-    "@nx/angular:directive": {
-      "type": "directive"
-    },
     "@schematics/angular:directive": {
       "type": "directive"
-    },
-    "@nx/angular:service": {
-      "type": "service"
     },
     "@schematics/angular:service": {
       "type": "service"
     },
-    "@nx/angular:guard": {
-      "typeSeparator": "."
-    },
     "@schematics/angular:guard": {
-      "typeSeparator": "."
-    },
-    "@nx/angular:interceptor": {
       "typeSeparator": "."
     },
     "@schematics/angular:interceptor": {
       "typeSeparator": "."
     },
-    "@nx/angular:module": {
-      "typeSeparator": "."
-    },
     "@schematics/angular:module": {
       "typeSeparator": "."
     },
-    "@nx/angular:pipe": {
-      "typeSeparator": "."
-    },
     "@schematics/angular:pipe": {
-      "typeSeparator": "."
-    },
-    "@nx/angular:resolver": {
       "typeSeparator": "."
     },
     "@schematics/angular:resolver": {
@@ -111,16 +89,32 @@
   },
   "plugins": [
     {
-      "plugin": "@nx/jest/plugin",
-      "options": {
-        "targetName": "test"
-      }
-    },
-    {
       "plugin": "@nx/eslint/plugin",
       "options": {
         "cwd": "workspaceRoot",
         "targetName": "lint"
+      }
+    },
+    {
+      "plugin": "@nx/vitest",
+      "options": {
+        "testTargetName": "test",
+        "ciTargetName": "test-ci",
+        "testMode": "watch"
+      }
+    },
+    {
+      "plugin": "@nx/rolldown/plugin",
+      "options": {
+        "buildTargetName": "build"
+      }
+    },
+    {
+      "plugin": "@nx/js/typescript",
+      "options": {
+        "typecheck": {
+          "targetName": "typecheck"
+        }
       }
     }
   ]

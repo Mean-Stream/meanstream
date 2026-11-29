@@ -4,7 +4,8 @@ import {OnGatewayConnection, OnGatewayInit, SubscribeMessage, WsResponse} from '
 import {IncomingMessage} from 'http';
 import {merge, Observable, Subject} from 'rxjs';
 import {filter, takeUntil} from 'rxjs/operators';
-import {EventModuleOptions, MODULE_OPTIONS_TOKEN} from './event.module-def';
+import {MODULE_OPTIONS_TOKEN} from './event.module-def';
+import type {EventModuleOptions} from './event.module-def';
 import {EventService} from './event.service';
 
 @Injectable()

@@ -5,32 +5,6 @@
   "projectType": "application",
   "tags": [],
   "targets": {
-    "build": {
-      "executor": "@nx/webpack:webpack",
-      "outputs": ["{options.outputPath}"],
-      "options": {
-        "target": "node",
-        "compiler": "tsc",
-        "outputPath": "dist/apps/example-service",
-        "main": "apps/example-service/src/main.ts",
-        "tsConfig": "apps/example-service/tsconfig.app.json",
-        "isolatedConfig": false,
-        "assets": ["apps/example-service/src/assets"]
-      },
-      "configurations": {
-        "production": {
-          "optimization": true,
-          "extractLicenses": true,
-          "inspect": false,
-          "fileReplacements": [
-            {
-              "replace": "apps/example-service/src/environments/environment.ts",
-              "with": "apps/example-service/src/environments/environment.prod.ts"
-            }
-          ]
-        }
-      }
-    },
     "serve": {
       "executor": "@nx/js:node",
       "options": {
@@ -38,15 +12,7 @@
       },
       "configurations": {
         "production": {
-          "buildTarget": "example-service:build:production"
-        }
-      }
-    },
-    "test": {
-      "options": {
-        "env": {
-          "...": true,
-          "NODE_OPTIONS": "--experimental-vm-modules"
+          "buildTarget": "example-service:build"
         }
       }
     }
