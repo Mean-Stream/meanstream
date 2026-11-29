@@ -1,7 +1,8 @@
 import {applyDecorators} from '@nestjs/common';
-import {IsOptional} from 'class-validator';
-import {IndexDefinition, IndexDirection, SchemaTypes} from 'mongoose';
 import type {PropOptions} from '@nestjs/mongoose';
+import {IsOptional} from 'class-validator';
+import type {IndexDefinition, IndexDirection} from 'mongoose';
+import {Types} from 'mongoose';
 import {optionalRequire} from '../optional-require';
 import {AsObjectId} from './objectid.decorator';
 
@@ -25,10 +26,10 @@ export function Ref(ref: string, {array, optional, index}: RefOptions = {}): Pro
   const mongoose = optionalRequire<typeof import('@nestjs/mongoose')>('@nestjs/mongoose');
   if (mongoose) {
     const propOptions: PropOptions = array ? {
-      type: [{type: SchemaTypes.ObjectId, ref}],
+      type: [{type: Types.ObjectId, ref}],
       required: !optional,
     } : {
-      type: SchemaTypes.ObjectId,
+      type: Types.ObjectId,
       ref,
       required: !optional,
     };
