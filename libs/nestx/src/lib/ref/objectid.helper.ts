@@ -29,7 +29,7 @@ export function objectId<T extends ObjectIdInput>(value: T, exceptionFactory?: (
     return new Types.ObjectId(value);
   } catch (e) {
     if (exceptionFactory) {
-      throw exceptionFactory(`Validation failed (${e.message})`);
+      throw exceptionFactory(`Validation failed (${e})`);
     } else {
       return value;
     }

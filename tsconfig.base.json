@@ -17,9 +17,7 @@
       "@mean-stream/nestx": ["./libs/nestx/src/index.ts"],
       "@mean-stream/ngbx": ["./libs/ngbx/src/index.ts"]
     },
-    "strict": false,
-    "noUncheckedSideEffectImports": false,
-    "types": ["*"]
+    "strict": true
   },
   "exclude": ["node_modules", "tmp"]
 }

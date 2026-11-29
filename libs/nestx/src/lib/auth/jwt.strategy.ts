@@ -12,6 +12,9 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
     @Inject(MODULE_OPTIONS_TOKEN) options: AuthModuleOptions,
   ) {
     let secretOrKey = options.secret || options.publicKey;
+    if (!secretOrKey) {
+      throw new Error('JwtStrategy requires a secret or public key');
+    }
     if (secretOrKey instanceof KeyObject) {
       secretOrKey = secretOrKey.export();
     } else if (typeof secretOrKey === 'object' && 'key' in secretOrKey && 'passphrase' in secretOrKey) {

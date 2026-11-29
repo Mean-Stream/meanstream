@@ -3,13 +3,13 @@ import {SchemaTypes, Types} from 'mongoose';
 
 @Schema()
 export class User {
-  _id: Types.ObjectId;
+  _id!: Types.ObjectId;
 
   @Prop()
-  name: string;
+  name!: string;
 
   @Prop({type: SchemaTypes.UUID})
-  uuid: string;
+  uuid!: string;
 }
 
 export const UserSchema = SchemaFactory.createForClass(User);
