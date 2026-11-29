@@ -11,13 +11,11 @@
   "private": true,
   "packageManager": "pnpm@10.33.2+sha512.a90faf6feeab71ad6c6e57f94e0fe1a12f5dcc22cd754db40ae9593eb6a3e0b6b12e3540218bb37ae083404b1f2ce6db2a4121e979829b4aff94b99f49da1cf8",
   "dependencies": {
-    "@angular/animations": "~22.2.7",
     "@angular/common": "~22.2.7",
     "@angular/compiler": "~22.2.7",
     "@angular/core": "~22.2.7",
     "@angular/forms": "~22.2.7",
     "@angular/platform-browser": "~22.2.7",
-    "@angular/platform-browser-dynamic": "~22.2.7",
     "@angular/router": "~22.2.7",
     "@nats-io/transport-node": "^3.5.0",
     "@nestjs/common": "^12.6.3",
