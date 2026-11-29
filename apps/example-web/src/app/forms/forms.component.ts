@@ -1,6 +1,6 @@
 import {JsonPipe} from '@angular/common';
-import {Component, QueryList, ViewChildren, ChangeDetectionStrategy} from '@angular/core';
-import {ValidatorFormComponent} from '@nestx/ngbx';
+import {ChangeDetectionStrategy, Component, QueryList, ViewChildren} from '@angular/core';
+import {ValidatorFormComponent} from '@mean-stream/ngbx';
 import {Person} from './person';
 
 @Component({

@@ -1,8 +1,8 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { Test, TestingModule } from '@nestjs/testing';
-import { EventService } from '@clashsoft/nestx';
-import { UserController } from './user.controller';
-import { UserService } from './user.service';
+import {EventService} from '@mean-stream/nestx';
+import {Test, TestingModule} from '@nestjs/testing';
+import {beforeEach, describe, expect, it, vi} from 'vitest';
+import {UserController} from './user.controller';
+import {UserService} from './user.service';
 
 describe('UserController', () => {
   let controller: UserController;

@@ -1,6 +1,6 @@
 import {CommonModule} from '@angular/common';
 import {NgModule} from '@angular/core';
-import {NgbxDarkmodeModule, THEME_LOADER, THEME_SAVER} from '@nestx/ngbx';
+import {NgbxDarkmodeModule, THEME_LOADER, THEME_SAVER} from '@mean-stream/ngbx';
 import {of} from 'rxjs';
 import {DarkmodeComponent} from './darkmode.component';
 

@@ -1,8 +1,7 @@
+import {EventRepository, EventService, MongooseRepository} from '@mean-stream/nestx';
 import {Injectable} from '@nestjs/common';
-import {EventService, MongooseRepository} from "@clashsoft/nestx";
-import {User} from "./user.schema";
-import {InjectModel} from "@nestjs/mongoose";
-import {EventRepository} from "@clashsoft/nestx";
+import {InjectModel} from '@nestjs/mongoose';
+import {User} from './user.schema';
 
 @Injectable()
 @EventRepository()

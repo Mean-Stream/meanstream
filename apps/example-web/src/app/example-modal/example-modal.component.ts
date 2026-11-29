@@ -1,5 +1,5 @@
-import {Component, ChangeDetectionStrategy} from '@angular/core';
-import {ModalComponent} from '@nestx/ngbx';
+import {ChangeDetectionStrategy, Component} from '@angular/core';
+import {ModalComponent} from '@mean-stream/ngbx';
 
 @Component({
   selector: 'nestx-example-modal',

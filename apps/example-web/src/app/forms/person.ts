@@ -1,3 +1,4 @@
+import {Presentation} from '@mean-stream/ngbx';
 import {
   Equals,
   IsBoolean,
@@ -16,7 +17,6 @@ import {
   MaxLength,
   Min,
 } from 'class-validator';
-import {Presentation} from '@meanstream/ngbx';
 
 export enum Gender {
   MALE = 'm',

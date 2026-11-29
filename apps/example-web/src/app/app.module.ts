@@ -1,7 +1,7 @@
 import {NgModule} from '@angular/core';
 import {BrowserModule} from '@angular/platform-browser';
 import {RouterModule} from '@angular/router';
-import {FormsModule, ModalModule, RouteTabsModule, ToastModule} from '@nestx/ngbx';
+import {FormsModule, ModalModule, RouteTabsModule, ToastModule} from '@mean-stream/ngbx';
 import {NgbModule} from '@ng-bootstrap/ng-bootstrap';
 import {AppComponent} from './app.component';
 import {appRoutes} from './app.routes';

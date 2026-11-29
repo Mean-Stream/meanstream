@@ -1,5 +1,5 @@
-import {Component, inject, ChangeDetectionStrategy} from '@angular/core';
-import {ToastListComponent, ToastService} from '@nestx/ngbx';
+import {ChangeDetectionStrategy, Component, inject} from '@angular/core';
+import {ToastListComponent, ToastService} from '@mean-stream/ngbx';
 
 @Component({
   selector: 'nestx-toasts',

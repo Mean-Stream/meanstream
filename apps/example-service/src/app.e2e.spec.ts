@@ -1,8 +1,8 @@
-import { describe, expect, it, vi } from 'vitest';
-import { Test } from '@nestjs/testing';
-import { EventService } from '@clashsoft/nestx';
-import { UserController } from './user/user.controller';
-import { UserService } from './user/user.service';
+import {EventService} from '@mean-stream/nestx';
+import {Test} from '@nestjs/testing';
+import {describe, expect, it, vi} from 'vitest';
+import {UserController} from './user/user.controller';
+import {UserService} from './user/user.service';
 
 describe('UserController (e2e)', () => {
   it('serves the users endpoint over HTTP', async () => {
