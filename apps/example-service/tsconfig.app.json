@@ -8,7 +8,7 @@
       "node"
     ],
     "emitDecoratorMetadata": true,
-    "target": "es2021"
+    "target": "es2022"
   },
   "exclude": [
     "src/**/*.spec.ts",

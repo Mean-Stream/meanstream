@@ -3,10 +3,8 @@
   "compilerOptions": {
     "outDir": "../../dist/out-tsc",
     "declaration": true,
-    "types": [
-      "node"
-    ],
-    "target": "es2021"
+    "types": ["node"],
+    "target": "es2022"
   },
   "include": [
     "src/**/*.ts"

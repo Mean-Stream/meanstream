@@ -5,7 +5,7 @@
     "rootDir": ".",
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
-    "target": "es2020",
+    "target": "es2022",
     "types": ["node"],
     "importHelpers": false
   },
