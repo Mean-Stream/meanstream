@@ -1,6 +1,6 @@
 {
   "name": "@mean-stream/nestx",
-  "version": "11.0.0",
+  "version": "12.0.0",
   "type": "commonjs",
   "exports": {
     ".": {
@@ -33,28 +33,28 @@
     }
   },
   "peerDependencies": {
+    "@nats-io/transport-node": "^3.5.0",
     "@nestjs/common": "^12",
     "@nestjs/core": "^12",
-    "@nestjs/passport": "^12",
     "@nestjs/event-emitter": "^12",
     "@nestjs/jwt": "^12",
     "@nestjs/microservices": "^12",
     "@nestjs/mongoose": "^12",
+    "@nestjs/passport": "^12",
     "@nestjs/platform-express": "^12",
     "@nestjs/swagger": "^12",
     "@nestjs/websockets": "^12",
-    "base64-js": ">=1.5.1 <2.0.0",
+    "base64-js": "^1.5",
     "class-transformer": ">=0.5.0 <0.6.0",
     "class-validator": ">=0.15.0 <0.16.0",
-    "mongoose": ">=9.13.0 <10.0.0",
-    "@nats-io/transport-node": "^3.2.0",
-    "passport-jwt": ">=4.0.0 <5.0.0",
+    "mongoose": "^9.13",
+    "passport-jwt": "^4",
     "reflect-metadata": ">=0.2.0 <0.3.0",
-    "rxjs": ">=7.8.0 <8.0.0",
-    "tslib": ">=2.9.0 <3.0.0"
+    "rxjs": "^7.8",
+    "tslib": "^2.9"
   },
   "peerDependenciesMeta": {
-    "@nestjs/passport": {
+    "@nats-io/transport-node": {
       "optional": true
     },
     "@nestjs/event-emitter": {
@@ -67,6 +67,9 @@
       "optional": true
     },
     "@nestjs/mongoose": {
+      "optional": true
+    },
+    "@nestjs/passport": {
       "optional": true
     },
     "@nestjs/platform-express": {
@@ -82,9 +85,6 @@
       "optional": true
     },
     "mongoose": {
-      "optional": true
-    },
-    "@nats-io/transport-node": {
       "optional": true
     },
     "passport-jwt": {

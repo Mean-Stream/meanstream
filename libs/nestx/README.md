@@ -12,10 +12,11 @@ $ npm install @mean-stream/nestx
 
 ## Compatibility
 
-| NestX | NestJS   |
-|-------|----------|
-| 0.15  | ^10, ^11 |
-| 11    | ^11      |
+| NestX | NestJS   | Note                           |
+|-------|----------|--------------------------------|
+| 0.15  | ^10, ^11 |                                |
+| 11    | ^11      | Uses `nats`                    |
+| 12    | ^12      | Uses `@nats-io/transport-node` |
 
 ## Usage
 
