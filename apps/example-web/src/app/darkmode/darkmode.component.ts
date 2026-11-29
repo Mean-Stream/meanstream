@@ -1,11 +1,12 @@
 import {AsyncPipe} from '@angular/common';
-import {Component, inject} from '@angular/core';
+import {Component, inject, ChangeDetectionStrategy} from '@angular/core';
 import {DarkSwitchComponent, ThemeService, ThemeSwitchComponent} from '@meanstream/ngbx';
 
 @Component({
   selector: 'nestx-darkmode',
   templateUrl: './darkmode.component.html',
   styleUrls: ['./darkmode.component.css'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     DarkSwitchComponent,
     ThemeSwitchComponent,

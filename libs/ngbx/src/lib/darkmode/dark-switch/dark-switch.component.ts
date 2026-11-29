@@ -1,5 +1,5 @@
 import {AsyncPipe} from '@angular/common';
-import {Component, inject} from '@angular/core';
+import {Component, inject, ChangeDetectionStrategy} from '@angular/core';
 import {FormsModule} from '@angular/forms';
 import {Subject} from 'rxjs';
 
@@ -13,6 +13,7 @@ import {ThemeService} from '../theme.service';
   selector: 'ngbx-darkmode-switch',
   templateUrl: './dark-switch.component.html',
   styleUrls: ['./dark-switch.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [FormsModule, AsyncPipe],
 })
 export class DarkSwitchComponent {

@@ -1,6 +1,7 @@
-import {FlatCompat} from '@eslint/eslintrc';
-import {dirname} from 'path';
-import {fileURLToPath} from 'url';
+import angular from 'angular-eslint';
+import { FlatCompat } from '@eslint/eslintrc';
+import { dirname } from 'path';
+import { fileURLToPath } from 'url';
 import js from '@eslint/js';
 import baseConfig from '../../eslint.config.mjs';
 
@@ -14,37 +15,31 @@ export default [
     ignores: ['**/dist', '**/out-tsc'],
   },
   ...baseConfig,
-  ...compat
-    .config({
-      extends: [
-        'plugin:@nx/angular',
-        'plugin:@angular-eslint/template/process-inline-templates',
+  { files: ['**/*.ts'], processor: angular.processInlineTemplates },
+  ...compat.config({ extends: ['plugin:@nx/angular'] }).map((config) => ({
+    ...config,
+    files: ['**/*.ts'],
+    rules: {
+      ...config.rules,
+      '@angular-eslint/directive-selector': [
+        'error',
+        {
+          type: 'attribute',
+          prefix: 'nestx',
+          style: 'camelCase',
+        },
       ],
-    })
-    .map((config) => ({
-      ...config,
-      files: ['**/*.ts'],
-      rules: {
-        ...config.rules,
-        '@angular-eslint/directive-selector': [
-          'error',
-          {
-            type: 'attribute',
-            prefix: 'nestx',
-            style: 'camelCase',
-          },
-        ],
-        '@angular-eslint/component-selector': [
-          'error',
-          {
-            type: 'element',
-            prefix: 'nestx',
-            style: 'kebab-case',
-          },
-        ],
-        '@angular-eslint/prefer-standalone': 'off',
-      },
-    })),
+      '@angular-eslint/component-selector': [
+        'error',
+        {
+          type: 'element',
+          prefix: 'nestx',
+          style: 'kebab-case',
+        },
+      ],
+      '@angular-eslint/prefer-standalone': 'off',
+    },
+  })),
   ...compat
     .config({
       extends: ['plugin:@nx/angular-template'],

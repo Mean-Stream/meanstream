@@ -1,4 +1,4 @@
-import {Component, inject, Input} from '@angular/core';
+import {Component, inject, Input, ChangeDetectionStrategy} from '@angular/core';
 import {RouterLink} from '@angular/router';
 import {NgbToast} from '@ng-bootstrap/ng-bootstrap';
 import {ToastService} from '../toast.service';
@@ -7,6 +7,7 @@ import {ToastService} from '../toast.service';
   selector: 'ngbx-toast-list',
   templateUrl: './toast-list.component.html',
   styleUrls: ['./toast-list.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [NgbToast, RouterLink],
 })
 export class ToastListComponent {

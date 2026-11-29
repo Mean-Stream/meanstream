@@ -18,7 +18,12 @@
       "@clashsoft/nestx": ["libs/nestx/src/index.ts"],
       "@meanstream/ngbx": ["libs/ngbx/src/index.ts"],
       "@nestx/ngbx": ["libs/ngbx/src/index.ts"]
-    }
+    },
+    "strict": false,
+    "noUncheckedSideEffectImports": false,
+    "types": ["*"],
+    "esModuleInterop": false,
+    "ignoreDeprecations": "6.0"
   },
   "exclude": ["node_modules", "tmp"]
 }

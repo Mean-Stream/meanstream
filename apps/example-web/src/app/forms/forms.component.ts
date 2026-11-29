@@ -1,5 +1,5 @@
 import {JsonPipe} from '@angular/common';
-import {Component, QueryList, ViewChildren} from '@angular/core';
+import {Component, QueryList, ViewChildren, ChangeDetectionStrategy} from '@angular/core';
 import {ValidatorFormComponent} from '@nestx/ngbx';
 import {Person} from './person';
 
@@ -7,6 +7,7 @@ import {Person} from './person';
   selector: 'nestx-forms',
   templateUrl: './forms.component.html',
   styleUrls: ['./forms.component.css'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [ValidatorFormComponent, JsonPipe],
 })
 export class FormsComponent {

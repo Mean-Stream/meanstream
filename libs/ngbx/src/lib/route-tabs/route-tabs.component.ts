@@ -1,4 +1,4 @@
-import {Component, inject, Input} from '@angular/core';
+import {Component, inject, Input, ChangeDetectionStrategy} from '@angular/core';
 import {ActivatedRoute, Route, RouterLink} from '@angular/router';
 import {NgbNav, NgbNavItem, NgbNavItemRole, NgbNavLink, NgbNavLinkBase} from '@ng-bootstrap/ng-bootstrap';
 
@@ -6,6 +6,7 @@ import {NgbNav, NgbNavItem, NgbNavItemRole, NgbNavLink, NgbNavLinkBase} from '@n
   selector: 'ngbx-route-tabs',
   templateUrl: './route-tabs.component.html',
   styleUrls: ['./route-tabs.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     NgbNav,
     NgbNavItem,
