@@ -2,7 +2,7 @@ import {Inject, Injectable, Logger, Optional} from '@nestjs/common';
 import {EventEmitter2} from '@nestjs/event-emitter';
 import {ClientProxy} from '@nestjs/microservices';
 import {Observable} from 'rxjs';
-import {Subscription} from "nats";
+import type {Subscription} from '@nats-io/transport-node';
 
 @Injectable()
 export class EventService {

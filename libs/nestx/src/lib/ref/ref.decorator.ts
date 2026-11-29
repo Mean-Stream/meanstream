@@ -1,8 +1,8 @@
 import {applyDecorators} from '@nestjs/common';
-import {optionalRequire} from '@nestjs/core/helpers/optional-require';
 import {IsOptional} from 'class-validator';
 import {IndexDefinition, IndexDirection, SchemaTypes} from 'mongoose';
 import type {PropOptions} from '@nestjs/mongoose';
+import {optionalRequire} from '../optional-require';
 import {AsObjectId} from './objectid.decorator';
 
 const EXAMPLE_OBJECT_ID = '62fc9b33773277d12d28929b';
@@ -22,7 +22,7 @@ export function Ref(ref: string, {array, optional, index}: RefOptions = {}): Pro
     decorators.push(IsOptional());
   }
 
-  const mongoose = optionalRequire('@nestjs/mongoose');
+  const mongoose = optionalRequire<typeof import('@nestjs/mongoose')>('@nestjs/mongoose');
   if (mongoose) {
     const propOptions: PropOptions = array ? {
       type: [{type: SchemaTypes.ObjectId, ref}],
@@ -37,7 +37,7 @@ export function Ref(ref: string, {array, optional, index}: RefOptions = {}): Pro
     }
     decorators.push(mongoose.Prop(propOptions));
   }
-  const swagger = optionalRequire('@nestjs/swagger');
+  const swagger = optionalRequire<typeof import('@nestjs/swagger')>('@nestjs/swagger');
   if (swagger) {
     decorators.push(swagger.ApiProperty({
       type: 'string',
