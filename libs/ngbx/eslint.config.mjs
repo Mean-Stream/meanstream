@@ -1,26 +1,17 @@
-import angular from 'angular-eslint';
-import { FlatCompat } from '@eslint/eslintrc';
-import { dirname } from 'path';
-import { fileURLToPath } from 'url';
-import js from '@eslint/js';
+import nxEslintPlugin from '@nx/eslint-plugin';
 import baseConfig from '../../eslint.config.mjs';
-
-const compat = new FlatCompat({
-  baseDirectory: dirname(fileURLToPath(import.meta.url)),
-  recommendedConfig: js.configs.recommended,
-});
 
 export default [
   {
     ignores: ['**/dist', '**/out-tsc'],
   },
   ...baseConfig,
-  { files: ['**/*.ts'], processor: angular.processInlineTemplates },
-  ...compat.config({ extends: ['plugin:@nx/angular'] }).map((config) => ({
-    ...config,
+  ...nxEslintPlugin.configs['flat/angular'],
+  {
     files: ['**/*.ts'],
     rules: {
-      ...config.rules,
+      // This became part of the Angular recommended preset during migration.
+      '@angular-eslint/prefer-on-push-component-change-detection': 'off',
       '@angular-eslint/directive-selector': [
         'error',
         {
@@ -39,16 +30,6 @@ export default [
       ],
       '@angular-eslint/prefer-standalone': 'off',
     },
-  })),
-  ...compat
-    .config({
-      extends: ['plugin:@nx/angular-template'],
-    })
-    .map((config) => ({
-      ...config,
-      files: ['**/*.html'],
-      rules: {
-        ...config.rules,
-      },
-    })),
+  },
+  ...nxEslintPlugin.configs['flat/angular-template'],
 ];
