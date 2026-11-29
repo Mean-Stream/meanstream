@@ -3,11 +3,11 @@
   "compilerOptions": {
     "outDir": "../dist/out-tsc/tools",
     "rootDir": ".",
-    "module": "commonjs",
-    "target": "es5",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "target": "es2020",
     "types": ["node"],
-    "importHelpers": false,
-    "ignoreDeprecations": "6.0"
+    "importHelpers": false
   },
   "include": ["**/*.ts"]
 }

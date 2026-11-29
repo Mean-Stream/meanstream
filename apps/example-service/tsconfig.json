@@ -11,6 +11,7 @@
     }
   ],
   "compilerOptions": {
-    "ignoreDeprecations": "6.0"
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext"
   }
 }

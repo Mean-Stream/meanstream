@@ -13,8 +13,7 @@
     "noPropertyAccessFromIndexSignature": true,
     "strict": true,
     "target": "es2022",
-    "useDefineForClassFields": false,
-    "ignoreDeprecations": "6.0"
+    "useDefineForClassFields": false
   },
   "files": [],
   "include": [],

@@ -4,7 +4,7 @@
     "rootDir": ".",
     "sourceMap": true,
     "declaration": false,
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "emitDecoratorMetadata": true,
     "experimentalDecorators": true,
     "importHelpers": true,
@@ -13,16 +13,13 @@
     "lib": ["es2020", "dom"],
     "skipLibCheck": true,
     "skipDefaultLibCheck": true,
-    "baseUrl": ".",
     "paths": {
-      "@mean-stream/nestx": ["libs/nestx/src/index.ts"],
-      "@mean-stream/ngbx": ["libs/ngbx/src/index.ts"]
+      "@mean-stream/nestx": ["./libs/nestx/src/index.ts"],
+      "@mean-stream/ngbx": ["./libs/ngbx/src/index.ts"]
     },
     "strict": false,
     "noUncheckedSideEffectImports": false,
-    "types": ["*"],
-    "esModuleInterop": false,
-    "ignoreDeprecations": "6.0"
+    "types": ["*"]
   },
   "exclude": ["node_modules", "tmp"]
 }
