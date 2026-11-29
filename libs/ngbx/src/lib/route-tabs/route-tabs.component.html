@@ -1,5 +1,5 @@
-<ul ngbNav [activeId]="active || route.firstChild?.routeConfig?.path" class="nav-tabs mb-3">
-  @for (step of routes; track step) {
+<ul ngbNav [activeId]="active() || route.firstChild?.routeConfig?.path" class="nav-tabs mb-3">
+  @for (step of routes(); track step) {
     <li [ngbNavItem]="step.path">
       <a ngbNavLink [routerLink]="step.path">
         @if (step.data?.['icon']; as icon) {
@@ -7,7 +7,7 @@
         }
         {{ step.data?.['title'] }}
         @if (step.data?.['new']) {
-          <span [class]="newBadgeClass">New</span>
+          <span [class]="newBadgeClass()">New</span>
         }
       </a>
     </li>

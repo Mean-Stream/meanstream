@@ -1,4 +1,4 @@
-import {Component, inject, Input, ChangeDetectionStrategy} from '@angular/core';
+import {Component, inject, input} from '@angular/core';
 import {ActivatedRoute, Route, RouterLink} from '@angular/router';
 import {NgbNav, NgbNavItem, NgbNavItemRole, NgbNavLink, NgbNavLinkBase} from '@ng-bootstrap/ng-bootstrap';
 
@@ -6,7 +6,6 @@ import {NgbNav, NgbNavItem, NgbNavItemRole, NgbNavLink, NgbNavLinkBase} from '@n
   selector: 'ngbx-route-tabs',
   templateUrl: './route-tabs.component.html',
   styleUrls: ['./route-tabs.component.scss'],
-  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     NgbNav,
     NgbNavItem,
@@ -17,9 +16,9 @@ import {NgbNav, NgbNavItem, NgbNavItemRole, NgbNavLink, NgbNavLinkBase} from '@n
   ],
 })
 export class RouteTabsComponent {
-  @Input() routes!: Route[];
-  @Input() active?: string;
-  @Input() newBadgeClass = 'badge text-white bg-primary bg-gradient-primary';
+  routes = input.required<Route[]>();
+  active = input<string>();
+  newBadgeClass = input('badge text-white bg-primary bg-gradient-primary');
 
   protected route = inject(ActivatedRoute);
 }

@@ -1,4 +1,4 @@
-import {Component, EventEmitter, inject, Input, OnDestroy, OnInit, Output, TemplateRef, ViewChild, ChangeDetectionStrategy} from '@angular/core';
+import {AfterViewInit, Component, inject, input, OnDestroy, output, TemplateRef, viewChild} from '@angular/core';
 import {ActivatedRoute, NavigationExtras, Router} from '@angular/router';
 import {NgbModal, NgbModalRef} from '@ng-bootstrap/ng-bootstrap';
 
@@ -8,43 +8,42 @@ const DESTROY = Symbol();
   selector: 'ngbx-modal',
   exportAs: 'modal',
   templateUrl: './modal.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./modal.component.scss'],
 })
-export class ModalComponent implements OnInit, OnDestroy {
-  @Input() size?: 'sm' | 'lg' | 'xl' | string;
-  @Input() scrollable?: boolean;
-  @Input() locked?: boolean;
+export class ModalComponent implements AfterViewInit, OnDestroy {
+  size = input<'sm' | 'lg' | 'xl' | string>();
+  scrollable = input<boolean>();
+  locked = input<boolean>();
 
-  @Input() back: any[] = [{outlets: {modal: null}}];
-  @Input() backOptions?: NavigationExtras;
+  back = input<any[]>([{outlets: {modal: null}}]);
+  backOptions = input<NavigationExtras>();
 
-  @ViewChild('modal', {static: true}) modal!: TemplateRef<any>;
+  modal = viewChild.required<TemplateRef<any>>('modal');
   openModal?: NgbModalRef;
 
-  @Output() modalClose = new EventEmitter<any>();
+  modalClose = output<any>();
 
   private modalService = inject(NgbModal);
   private router = inject(Router);
+  private route = inject(ActivatedRoute);
 
-  constructor() {
-    this.backOptions ||= {relativeTo: inject(ActivatedRoute)};
-  }
-
-  ngOnInit() {
-    this.openModal = this.modalService.open(this.modal, {
+  ngAfterViewInit() {
+    this.openModal = this.modalService.open(this.modal(), {
       ariaLabelledBy: 'title',
-      size: this.size,
-      scrollable: this.scrollable,
-      beforeDismiss: () => !this.locked,
+      size: this.size(),
+      scrollable: this.scrollable(),
+      beforeDismiss: () => !this.locked(),
     });
 
     const handler = (result: any) => {
       if (result === DESTROY) {
-        this.modalClose.next(undefined);
+        this.modalClose.emit(undefined);
       } else {
-        this.router.navigate(this.back, this.backOptions);
-        this.modalClose.next(result);
+        this.router.navigate(
+          this.back(),
+          this.backOptions() ?? {relativeTo: this.route}
+        );
+        this.modalClose.emit(result);
       }
     };
     this.openModal.result.then(handler, handler);

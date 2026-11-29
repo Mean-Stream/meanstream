@@ -1,15 +1,13 @@
-import {ChangeDetectionStrategy, Component, inject} from '@angular/core';
+import {Component, inject} from '@angular/core';
 import {ToastListComponent, ToastService} from '@mean-stream/ngbx';
 
 @Component({
   selector: 'nestx-toasts',
   templateUrl: './toasts.component.html',
   styleUrls: ['./toasts.component.css'],
-  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [ToastListComponent],
 })
 export class ToastsComponent {
-
   private toastService = inject(ToastService);
 
   toast() {

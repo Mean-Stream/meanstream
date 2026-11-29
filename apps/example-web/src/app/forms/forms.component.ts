@@ -1,5 +1,5 @@
 import {JsonPipe} from '@angular/common';
-import {ChangeDetectionStrategy, Component, QueryList, ViewChildren} from '@angular/core';
+import {Component, signal, viewChildren} from '@angular/core';
 import {ValidatorFormComponent} from '@mean-stream/ngbx';
 import {Person} from './person';
 
@@ -7,19 +7,17 @@ import {Person} from './person';
   selector: 'nestx-forms',
   templateUrl: './forms.component.html',
   styleUrls: ['./forms.component.css'],
-  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [ValidatorFormComponent, JsonPipe],
 })
 export class FormsComponent {
-  Person = Person;
+  readonly Person = Person;
 
-  person = new Person();
+  person = signal(new Person());
 
-  @ViewChildren(ValidatorFormComponent)
-  forms!: QueryList<ValidatorFormComponent<Person>>;
+  forms = viewChildren(ValidatorFormComponent);
 
   validate() {
-    for (const form of this.forms) {
+    for (const form of this.forms()) {
       form.validateAll();
     }
   }
